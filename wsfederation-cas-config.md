@@ -79,7 +79,7 @@ The `attributeMutator` properties identifies a bean that can be used to manipula
 `The signingCertificateFiles` property identifies Spring Resource(s) that point to ADFS's signing certificates. These are used verify the WS Federation token that is returned by ADFS. These can be viewed and exported from:
 ![ADFS Certificate display](adfs-certificates.png)
 
-#3. Modify the deployerConfigContext.xml
+###3. Modify the deployerConfigContext.xml
 We need to add the `WSFederationAuthenticationMetaDataPopulator` to the `authenticationMetaDataPopulator` property's list so that attributes are passed through from ADFS:
 ```
 		<property name="authenticationMetaDataPopulators">
@@ -123,7 +123,7 @@ We also need to add the `WsFederationAuthenticationHandler` class to the `authen
 		</property>
 ```
 
-#4. Change the Spring Webflow
+###4. Change the Spring Webflow
 The login Spring Webflow needs to adjusted to route to ADFS.
 
 This snippet should be added before the first `<decision-state>` element:
@@ -163,7 +163,7 @@ Finally, we need to have a Attribute Repository that defines the attributes bein
 	</bean>
 ```
 
-#5. Handle CAS Logout
+###5. Handle CAS Logout
 An optional step, it is recommended that the casLogoutView.jsp be replace to redirect to ADFS's logout page.
 
 Place this snippet in the `WEB-INF/view/jsp/default/ui/casLogoutView.jsp` file:
