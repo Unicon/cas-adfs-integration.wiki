@@ -64,7 +64,7 @@ Add the configuration bean(s) to the Spring context. An easy way to do this is t
 </beans>
 ```
 The `identityProviderIdentifier` property is the identifier found in ADFS.
-![adfs-server-properties.png](ADFS Server Properties Dialog)
+![ADFS Server Properties Dialog](adfs-server-properties.png)
 
 The identityProviderUrl property is the ADFS login url. Generally the url will end in `/adfs/ls/.
 
@@ -77,7 +77,7 @@ The `tolerance` property gives so some slack dealing with time-drift between the
 The `attributeMutator` properties identifies a bean that can be used to manipulate claims coming from ADFS but before they are inserted into the CAS user principal. This can include renaming claims. More info can be found at [[wsfederation-claims-manipulation]].
 
 `The signingCertificateFiles` property identifies Spring Resource(s) that point to ADFS's signing certificates. These are used verify the WS Federation token that is returned by ADFS. These can be viewed and exported from:
-![adfs-certificates.png](ADFS Certificate display) 
+![ADFS Certificate display](adfs-certificates.png)
 
 #3. Modify the deployerConfigContext.xml
 We need to add the `WSFederationAuthenticationMetaDataPopulator` to the `authenticationMetaDataPopulator` property's list so that attributes are passed through from ADFS:
