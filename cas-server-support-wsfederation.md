@@ -7,3 +7,7 @@ There are essentially 3 steps to configuring this module:
 1. [Configure CAS Server](wsfederation-cas-config).
 1. [Configure ADFS Server](wsfederation-adfs-config).
 1. [Enabling claims manipulation for CAS consumption](wsfederation-claims-manipulation). 
+
+An example CAS Server implementation can be found at https://github.com/Unicon/cas-adfs-integration/tree/v1.0.0/cas-server-support-wsfederation
+
+[Future enhancements](wsfederation-future-enhancements)
