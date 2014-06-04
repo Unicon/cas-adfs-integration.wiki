@@ -1,0 +1,45 @@
+The CASifying ADFS method uses CAS's ClearPass module to pass the user's password into the ADFS login function.
+
+###1. Download the [.NET CAS Client library](http://nugetmusthaves.com/Package/DotNetCasClient) (v1.0.1)
+>If you want to download the client without Nuget, download http://packages.nuget.org/v1/Package/Download/DotNetCasClient/1.0.1. Rename the file to .zip and unpack. The client library is in the `lib` folder.
+
+Add the `DotNetCasClient.dll` file to ADFS's `bin` directory.
+
+###2. Update the `web.config` using the instructions found at: https://wiki.jasig.org/display/CASC/.Net+Cas+Client.
+
+###3. Modify the ADFS's FormsSignIn.aspx:
+```
+String ClearPassUrl = "http://example.org/cas/clearPass";
+
+protected void SubmitButton_Click(object sender, EventArgs e)
+    {
+        // Retrieve a Proxy Ticket for ClearPass
+        string ClearPassUri = new Uri(clearPassUrl);
+        string proxyTicket = CasAuthentication.GetProxyTicketIdFor(ClearPassUrl);
+        string clearPassRequest = ClearPassUrl + "?ticket=" + proxyTicket + "&service=" + ClearPassUrl;
+        string clearPassResponse;
+
+        try
+        {
+            using (StreamReader reader = new StreamReader(new WebClient().OpenRead(clearPassRequest)))
+                clearPassResponse = reader.ReadToEnd();
+        }
+        catch (Exception ex)
+        {
+            throw new HttpException(500, "Error getting response from clearPass at URL: " + clearPassRequest + ". " + ex.Message, ex);
+        }
+
+        string clearPass = XmlUtils.GetTextForElement(clearPassResponse, "cas:credentials");
+        if (String.IsNullOrEmpty(clearPass))
+            throw new HttpException(500, "Received response from " + clearPassRequest + ", but cas:credientials IsNullOrEmpty.  Check CAS server logs for errors.  Make sure SSL certs are trusted.");
+
+        try
+        {
+            SignIn(user.Identity.Name, HttpUtility.UrlEncode(clearPass, Encoding.ASCII));
+        }
+        catch (AuthenticationFailedException ex)
+        {
+            HandleError(ex.Message);
+        }
+    }
+```
