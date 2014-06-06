@@ -9,7 +9,7 @@ Add the `DotNetCasClient.dll` file to ADFS's `bin` directory.
 ###2. Update the `web.config` using the instructions found at: https://wiki.jasig.org/display/CASC/.Net+Cas+Client.
 
 ###3. Modify the ADFS's FormsSignIn.aspx.cs:
-```
+```C#
 String ClearPassUrl = "http://example.org/cas/clearPass";
 
 protected void SubmitButton_Click(object sender, EventArgs e)
