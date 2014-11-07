@@ -2,7 +2,7 @@ The CASifying ADFS method uses CAS's ClearPass module to pass the user's passwor
 >Implementor note: These are general implementation steps and there will likely need to be adaption to it. Please submit changes as issues.
 
 ###1. Download the [.NET CAS Client library](http://nugetmusthaves.com/Package/DotNetCasClient) (v1.0.1)
->If you want to download the client without Nuget, download http://packages.nuget.org/v1/Package/Download/DotNetCasClient/1.0.1. Rename the file to .zip and unpack. The client library is in the `lib` folder.
+>If you want to download the client without Nuget, download http://packages.nuget.org/v1/Package/Download/DotNetCasClient/1.0.1. Rename the file to .zip and unpack. The client library is in the `lib` folder. **v1.0.2 is preferred, but is not yet on Nuget.** It can be found at https://wiki.jasig.org/display/casc/.net+cas+client.
 
 Add the `DotNetCasClient.dll` file to ADFS's `bin` directory.
 
