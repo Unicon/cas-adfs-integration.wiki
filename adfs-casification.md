@@ -16,7 +16,7 @@ protected void SubmitButton_Click(object sender, EventArgs e)
     {
         // Retrieve a Proxy Ticket for ClearPass
         string ClearPassUri = new Uri(clearPassUrl);
-        string proxyTicket = CasAuthentication.GetProxyTicketIdFor(ClearPassUrl);
+        string proxyTicket = CasAuthentication.GetProxyTicketIdFor(ClearPassUri);
         string clearPassRequest = ClearPassUrl + "?ticket=" + proxyTicket + "&service=" + ClearPassUrl;
         string clearPassResponse;
 
