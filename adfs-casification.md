@@ -12,7 +12,7 @@ Add the `DotNetCasClient.dll` file to ADFS's `bin` directory.
 ```C#
 String ClearPassUrl = "http://example.org/cas/clearPass";
 
-protected void SubmitButton_Click(object sender, EventArgs e)
+protected void Page_Load(object sender, EventArgs e)
     {
         // Retrieve a Proxy Ticket for ClearPass
         string ClearPassUri = new Uri(clearPassUrl);
