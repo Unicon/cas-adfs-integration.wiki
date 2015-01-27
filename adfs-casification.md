@@ -1,29 +1,31 @@
 The CASifying ADFS method uses CAS's ClearPass module to pass the user's password into the ADFS login function.
->Implementor note: These are general implementation steps and there will likely need to be adaptions made to it. Please submit changes as issues.
 
-###1. Download the [.NET CAS Client library](http://nugetmusthaves.com/Package/DotNetCasClient) (v1.0.1)
+>Implementer note: These are general implementation steps and there will likely need to be adaptions made to it. Please submit changes as issues.
+
+### 1. Download the [.NET CAS Client library](http://nugetmusthaves.com/Package/DotNetCasClient) (v1.0.1)
 >If you want to download the client without Nuget, download http://packages.nuget.org/v1/Package/Download/DotNetCasClient/1.0.1. Rename the file to .zip and unpack. The client library is in the `lib` folder. **v1.0.2 is preferred, but is not yet on Nuget.** It can be found at https://wiki.jasig.org/display/casc/.net+cas+client.
 
 Add the `DotNetCasClient.dll` file to ADFS's `bin` directory.
 
-###2. Update the `web.config` using the instructions found at: https://wiki.jasig.org/display/CASC/.Net+Cas+Client.
+### 2. Update the `web.config` using the instructions found at: https://wiki.jasig.org/display/CASC/.Net+Cas+Client.
 
-###3. Modify the ADFS's FormsSignIn.aspx.cs:
+### 3. Modify the ADFS's FormsSignIn.aspx.cs:
 ```C#
-String ClearPassUrl = "http://example.org/cas/clearPass";
 
 protected void Page_Load(object sender, EventArgs e)
     {
         // Retrieve a Proxy Ticket for ClearPass
-        string ClearPassUri = new Uri(clearPassUrl);
-        string proxyTicket = CasAuthentication.GetProxyTicketIdFor(ClearPassUri);
-        string clearPassRequest = ClearPassUrl + "?ticket=" + proxyTicket + "&service=" + ClearPassUrl;
+        string clearPassUrl = "http://example.org/cas/clearPass";
+        string clearPassUri = new Uri(clearPassUrl);
+        string proxyTicket = CasAuthentication.GetProxyTicketIdFor(clearPassUri);
+        string clearPassRequest = ClearPassUrl + "?ticket=" + proxyTicket + "&service=" + clearPassUrl;
         string clearPassResponse;
 
         try
         {
-            using (StreamReader reader = new StreamReader(new WebClient().OpenRead(clearPassRequest)))
+            using (StreamReader reader = new StreamReader(new WebClient().OpenRead(clearPassRequest))) {
                 clearPassResponse = reader.ReadToEnd();
+            }
         }
         catch (Exception ex)
         {
