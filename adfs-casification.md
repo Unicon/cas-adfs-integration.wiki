@@ -16,7 +16,7 @@ protected void Page_Load(object sender, EventArgs e)
     {
         // Retrieve a Proxy Ticket for ClearPass
         string clearPassUrl = "http://example.org/cas/clearPass";
-        string clearPassUri = new Uri(clearPassUrl);
+        string clearPassUri = new Uri(clearPassUrl).ToString();
         string proxyTicket = CasAuthentication.GetProxyTicketIdFor(clearPassUri);
         string clearPassRequest = ClearPassUrl + "?ticket=" + proxyTicket + "&service=" + clearPassUrl;
         string clearPassResponse;
