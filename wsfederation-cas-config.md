@@ -134,7 +134,7 @@ This snippet should be added before the first `<decision-state>` element:
   <transition on="success" to="sendTicketGrantingTicket" />
   <transition on="error" to="ticketGrantingTicketExistsCheck" />
 </action-state>
-<view-state id="WsFederationRedirect" view="externalRedirect:${WsFederationIdentityProviderUrl}"/>
+<view-state id="WsFederationRedirect" view="externalRedirect:${flowScope.WsFederationIdentityProviderUrl}"/>
 ```
 This checks to see if we have a returning WS Federation request and handles it as necessary, otherwise we route through the normal flows.
 
