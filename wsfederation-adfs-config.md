@@ -1,4 +1,4 @@
-We need to add a Relying Party configuration to ADFS so it knows about CAS. Because we do not have metadata, this is a done by manual creation. Only two tabs need to be populates:
+We need to add a Relying Party configuration to ADFS so it knows about CAS. Because we do not have metadata, this is a done by manual creation. Only two tabs need to be populated:
 ###Identifiers tab
 ![ADFS Properties dialog box showing CAS identifiers](adfs-properties-identifiers-cas.png)
 The `Display Name` is for ADFS admin use only, but the  `Reling Partner Identifier` is populated by the `relyingPartyIdentifier` setting in CAS Server's configuration.
