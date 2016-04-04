@@ -145,7 +145,7 @@ Next, we need to redirect to ADFS instead of displaying the CAS Login view. This
 	<transition on="generated" to="WsFederationRedirect" /> <!--Redirect to ADFS instead of showing the login form -->
 </action-state>
 ```
-Finally, we need to have a Attribute Repository that defines the attributes being sent form ADFS:
+Finally, we need to have a Attribute Repository that defines the attributes being sent from ADFS:
 ```
 <bean id="attributeRepository"		class="org.jasig.services.persondir.support.StubPersonAttributeDao">
                 <!-- The attributes that are being made available must be listed here. -->
