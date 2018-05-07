@@ -76,7 +76,7 @@ The `tolerance` property gives so some slack dealing with time-drift between the
 
 The `attributeMutator` properties identifies a bean that can be used to manipulate claims coming from ADFS but before they are inserted into the CAS user principal. This can include renaming claims. More info can be found at [[wsfederation-claims-manipulation]].
 
-`The signingCertificateFiles` property identifies Spring Resource(s) that point to ADFS's signing certificates. These are used verify the WS Federation token that is returned by ADFS. These can be viewed and exported from:
+The `signingCertificateFiles` property identifies Spring Resource(s) that point to ADFS's signing certificates. These are used verify the WS Federation token that is returned by ADFS. These can be viewed and exported from:
 ![ADFS Certificate display](adfs-certificates.png)
 
 ### 3. Modify the deployerConfigContext.xml
